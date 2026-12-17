@@ -1,6 +1,6 @@
-import { Widget, VStack, HStack, Text, Button, Image, Spacer, Capsule } from "scripting"
+import { Widget, VStack, HStack, Text, Button, Image, Spacer, Capsule, Script } from "scripting"
 import {
-  GOAL,
+  getGoal,
   TapDropIntent,
   ExtraCupIntent,
   loadLog,
@@ -76,30 +76,40 @@ const family = Widget.family as string
 const log = loadLog()
 const today = todayKey()
 const cups = cupsOn(log, today)
+const GOAL = getGoal()
+const dropSize = GOAL <= 5 ? 20 : 16
+const openURL = Script.createRunURLScheme(Script.name || "water")
 const goalMet = cups >= GOAL
 const days = streak(log)
 
 function statusText(): string {
-  if (cups > GOAL) return `목표 + ${cups - GOAL}컵 ✨`
-  if (goalMet) return days > 1 ? `🔥 ${days}일 연속 달성!` : "오늘 목표 달성! ✨"
+  if (cups > GOAL) return `목표 +${cups - GOAL}컵`
+  if (goalMet) return days > 1 ? `목표 달성 · 🔥${days}일` : "목표 달성"
   const left = GOAL - cups
-  return days > 0 ? `${left}컵 남았어 · 🔥${days}일` : `${left}컵 남았어`
+  return days > 0 ? `${left}컵 남음 · 🔥${days}일` : `${left}컵 남음`
 }
 
 function Drops({ size }: { size: number }) {
   const items = Array.from({ length: GOAL }, (_, i) => i + 1)
+  const perRow = GOAL <= 6 ? GOAL : Math.ceil(GOAL / 2)
+  const rows: number[][] = []
+  for (let i = 0; i < items.length; i += perRow) rows.push(items.slice(i, i + perRow))
   return (
-    <HStack spacing={size * 0.25}>
-      {items.map((n) => (
-        <Button intent={TapDropIntent(`${today}|${n}|${cups}`)} buttonStyle="plain">
-          <Image
-            systemName={n <= cups ? "drop.fill" : "drop"}
-            font={size}
-            foregroundStyle={n <= cups ? (goalMet ? T.done : T.drop) : T.empty}
-          />
-        </Button>
+    <VStack alignment="leading" spacing={size * 0.3}>
+      {rows.map((row) => (
+        <HStack spacing={size * 0.25}>
+          {row.map((n) => (
+            <Button intent={TapDropIntent(`${today}|${n}|${cups}`)} buttonStyle="plain">
+              <Image
+                systemName={n <= cups ? "drop.fill" : "drop"}
+                font={size}
+                foregroundStyle={n <= cups ? (goalMet ? T.done : T.drop) : T.empty}
+              />
+            </Button>
+          ))}
+        </HStack>
       ))}
-    </HStack>
+    </VStack>
   )
 }
 
@@ -142,10 +152,11 @@ function SmallWidget() {
       padding={14}
       frame={{ maxWidth: "infinity", maxHeight: "infinity" }}
       background={T.background as any}
+      widgetURL={openURL}
     >
       <Header size={13} />
       <Spacer />
-      <Drops size={GOAL > 6 ? 16 : 20} />
+      <Drops size={dropSize} />
       <Spacer />
       <HStack>
         <Text font={11} fontWeight="medium" foregroundStyle={T.sub} lineLimit={1}>
@@ -191,11 +202,12 @@ function MediumWidget() {
       padding={14}
       frame={{ maxWidth: "infinity", maxHeight: "infinity" }}
       background={T.background as any}
+      widgetURL={openURL}
     >
       <VStack alignment="leading" spacing={10}>
         <Header size={13} />
         <Spacer />
-        <Drops size={20} />
+        <Drops size={dropSize} />
         <Spacer />
         <HStack>
           <Text font={11} fontWeight="medium" foregroundStyle={T.sub} lineLimit={1}>

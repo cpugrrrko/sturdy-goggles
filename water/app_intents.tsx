@@ -1,6 +1,20 @@
 import { AppIntentManager, AppIntentProtocol, Widget } from "scripting"
 
-export const GOAL = 5
+const GOAL_KEY = "water_goal"
+export const GOAL_MIN = 1
+export const GOAL_MAX = 12
+
+export function getGoal(): number {
+  try {
+    const g = Storage.get<number>(GOAL_KEY) as number
+    if (g && g >= GOAL_MIN && g <= GOAL_MAX) return g
+  } catch (e) {}
+  return 5
+}
+
+export function setGoal(g: number) {
+  Storage.set(GOAL_KEY, Math.min(GOAL_MAX, Math.max(GOAL_MIN, Math.round(g))))
+}
 
 const KEY = "water_log_v1"
 
@@ -37,8 +51,9 @@ export function cupsOn(log: Record<string, number>, k: string): number {
 
 export function streak(log: Record<string, number>): number {
   let n = 0
-  let i = cupsOn(log, todayKey()) >= GOAL ? 0 : 1
-  while (cupsOn(log, daysAgoKey(i)) >= GOAL) {
+  const goal = getGoal()
+  let i = cupsOn(log, todayKey()) >= goal ? 0 : 1
+  while (cupsOn(log, daysAgoKey(i)) >= goal) {
     n++
     i++
   }

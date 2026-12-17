@@ -10,7 +10,7 @@ iPhone / iPad용 [Scripting](https://apps.apple.com/app/id6479691128) 앱 스크
 | `todo` | widget.tsx, app_intents.tsx, index.tsx | 미리 알림 할 일 위젯. 탭해서 완료/취소, 페이지 넘기기, 테마 선택 |
 | `period` | widget.tsx, index.tsx | 생리 주기 보기 위젯 (Day, 시기, 다음 예정일) |
 | `period-log` | widget.tsx, index.tsx | 생리 기록 위젯 + 기록 화면 (달력 입력, 기록 수정, 날짜 목록 붙여넣어 가져오기) |
-| `water` | widget.tsx, app_intents.tsx, index.tsx | 물 마신 양 카운터 (목표 5컵, 7일 막대) |
+| `water` | widget.tsx, app_intents.tsx, index.tsx | 물 마신 양 카운터 (목표 1~12컵 조절, 7일 막대). 위젯 빈 곳을 누르면 목표 설정 화면 |
 | `dday` | widget.tsx, index.tsx | 디데이 위젯 + 추가/수정 화면 |
 | `plan` | widget.tsx, app_intents.tsx, index.tsx | 일정 위젯 (캘린더 + 날짜 있는 할 일 + 디데이) |
 | `clock-alarm` | widget.tsx, app_intents.tsx, intent.tsx, index.tsx | 시계 앱 알람 보기/켜고 끄기 (단축어 2개 필요) |
