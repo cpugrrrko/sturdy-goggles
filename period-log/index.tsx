@@ -347,7 +347,7 @@ function ImportView({ periods, onImport }: { periods: Period[]; onImport: (l: Pe
       <Section
         footer={
           <Text>
-            파일 앱 → iCloud Drive → Shortcuts → CycleTracker → period_log.txt 열어서 전체 복사 → 붙여넣기!
+            한 줄에 시작일 하나씩 붙여넣기 (예: 2026-01-15)
           </Text>
         }
       >
@@ -475,7 +475,7 @@ function App({ initial }: { initial: Period[] }) {
 
         <Section header={<Text>{`기록 ${periods.length}개 · 눌러서 고치기`}</Text>}>
           <NavigationLink destination={<ImportView periods={periods} onImport={(l) => update(l)} />}>
-            <Text>📥 예전 단축어 기록 가져오기</Text>
+            <Text>📥 날짜 목록 붙여넣어 가져오기</Text>
           </NavigationLink>
           {[...periods].reverse().map((p, idx, arr) => {
             const prev = arr[idx + 1]

@@ -142,7 +142,7 @@ function App({ initial }: { initial: DDay[] }) {
     <NavigationStack>
       <List navigationTitle="📅 디데이">
         <Section header={<Text>새 디데이</Text>}>
-          <TextField title="이름 (예: 여행, 기말)" value={title} onChanged={setTitle} />
+          <TextField title="이름 (예: 여행, 시험)" value={title} onChanged={setTitle} />
           <TextField title="이모지 (선택, 예: ✈️)" value={emoji} onChanged={setEmoji} />
           <DatePicker title="날짜" value={date} onChanged={setDate} displayedComponents={["date"]} />
           <Button title="추가하기" action={add} />
