@@ -20,9 +20,11 @@ iPhone / iPad용 [Scripting](https://apps.apple.com/app/id6479691128) 앱 스크
 
 각 widget.tsx 위쪽의 `THEME_NAME`으로 ## clock-alarm 설정
 
+## Alarm
+
 Scripting: 스크립트 이름 → Intent 설정에서 입력 **Text** 켜기.
 
-**단축어 `알람 보내기`**
+## **단축어 `알람 보내기`**
 
 1. Find Alarms
 2. Repeat with Each (Alarms)
@@ -31,7 +33,7 @@ Scripting: 스크립트 이름 → Intent 설정에서 입력 **Text** 켜기.
 4. Combine Text (New Lines)
 5. Scripting · Run Intent Script → `clock-alarm`, 입력: Combined Text
 
-**단축어 `알람 전환`** (위젯이 `이름|on` 또는 `이름|off`를 넘김)
+## **단축어 `알람 전환`** (위젯이 `이름|on` 또는 `이름|off`를 넘김)
 
 1. Split Text (Shortcut Input, Custom `|`)
 2. Get First Item from Split Text
@@ -41,20 +43,20 @@ Scripting: 스크립트 이름 → Intent 설정에서 입력 **Text** 켜기.
 6. Run Shortcut `알람 보내기`
 7. Go to Home Screen
 
-**자동화**: App → Clock → Is Closed → Run Immediately → Run Shortcut `알람 보내기`
+## **자동화**: App → Clock → Is Closed → Run Immediately → Run Shortcut `알람 보내기`
 
 ## brief 설정
 
 Scripting: 스크립트 이름 → Intent 설정에서 입력 **Text** 켜기.
 
-**단축어 `브리핑`**
+## **단축어 `브리핑`**
 
 1. Get Current Location
 2. Text: `[Latitude],[Longitude]`
 3. Scripting · Run Intent Script → `brief`, 입력: Text
 4. Show Notification → Run Intent Script 결과
 
-**자동화**: Time of Day → 22:00 / 07:30 → Run Immediately → Run Shortcut `브리핑`
+## **자동화**: Time of Day → 22:00 / 07:30 → Run Immediately → Run Shortcut `브리핑`
 
 - 낮 12시 전 실행: 오늘 브리핑, 이후: 내일 브리핑
 - 날씨: Open-Meteo (API 키 불필요). 위치를 못 받으면 서울 시청 기준
