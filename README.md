@@ -19,7 +19,13 @@ iPhone / iPad용 [Scripting](https://apps.apple.com/app/id6479691128) 앱 스크
 
 ## 테마
 
-각 widget.tsx 위쪽의 `THEME_NAME`으로 ## clock-alarm 설정
+각 widget.tsx 위쪽의 `THEME_NAME`으로 바꾼다.
+
+- todo, water, dday: `blue` `smoke` `ember` `sunset`
+- plan: `mint` `blue` `smoke` `ember` `sunset`
+- clock-alarm: `period` `mint` `blue` `smoke` `ember` `sunset`
+- money: `period` `mint` `blue`
+- period, period-log: 파랑 그라데이션 고정 (`#23509A` → `#397FC8`)
 
 ## Alarm
 
